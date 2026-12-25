@@ -367,7 +367,7 @@ async function sendLampMode(areaId, mode){
   }
 }
 
-function renderAll(){renderZones();renderPins();renderControl();renderStats();renderAlerts();renderChart();renderTime()};renderAll();syncLamps();syncSensors();setInterval(syncLamps,15000);setInterval(syncSensors,10000);syncFaults();setInterval(syncFaults,15000);
+function renderAll(){renderZones();renderPins();renderControl();renderStats();renderAlerts();renderChart();renderTime()};renderAll();syncLamps();syncSensors();setInterval(syncLamps,3000);setInterval(syncSensors,3000);syncFaults();setInterval(syncFaults,15000);
 $('#searchZone').addEventListener('input',renderZones);$('#dimSlider').addEventListener('input',e=>{$('#dimVal').textContent=e.target.value+'%'});$('#dimSlider').addEventListener('change',e=>sendLampBrightness(state.selected,Number(e.target.value)));document.querySelectorAll('[data-mode]').forEach(el=>el.addEventListener('click',()=>{const m=el.dataset.mode;if(m==='manual'||m==='auto')sendLampMode(state.selected,m)}));
 $('#selectedOn').addEventListener('click',()=>sendLampPower(state.selected,'on'));$('#selectedOff').addEventListener('click',()=>sendLampPower(state.selected,'off'));
 $('#heroAuto').addEventListener('click',()=>toast('التشغيل الذكي والجدولة ما زالا قيد التطوير، ولم تتغير حالات المصابيح على الخادم'));
@@ -531,5 +531,6 @@ function jump(id){const target=$('#'+id);if(target){target.scrollIntoView({behav
 function setClock(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString('en-GB',{hour12:false});$('#dateDisplay').textContent=d.toLocaleDateString('ar-YE',{weekday:'long',day:'numeric',month:'long'})}setClock();setInterval(setClock,1000);
 })();
 </script>
+<script src="/vehicle-demo.js?v=1"></script>
 </body>
 </html>
